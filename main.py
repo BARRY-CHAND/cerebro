@@ -120,14 +120,23 @@ website_entry.grid(row=2, column=2)
 emial_entry = tk.Entry(width=42)
 emial_entry.grid(row=3, column=2, columnspan=2)
 
-passwd_entry = tk.Entry(width=21)
+passwd_entry = tk.Entry(width=21, show="*")
 passwd_entry.grid(row=4, column=2)
+
+visible = tk.BooleanVar(value=False)
+
+def toggle():
+    passwd_entry.config(show="" if visible.get() else "*")
+
+checkbox = tk.Checkbutton(text="Show Password", variable=visible, command=toggle)
+checkbox.grid(row=5 ,column=2)
+
 
 gen = tk.Button(text="Generate Password", command=gen_passwd)
 gen.grid(row=4, column=3)
 
 add = tk.Button(text="Add", width=40, command=add_passwd)
-add.grid(row=5, column=2, columnspan=2)
+add.grid(row=6, column=2, columnspan=2)
 
 search = tk.Button(text="Search", command=search_passwd, width=15)
 search.grid(row=2, column=3)
